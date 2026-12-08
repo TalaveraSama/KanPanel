@@ -1,0 +1,20 @@
+# Ejemplo de configuración para ncamd (formato NCam)
+# Copiar a ncam.conf y ajustar usuario/clave.
+
+serverip  = 0.0.0.0
+httpport  = 16002
+
+[newcamd]
+port = 12050
+key  = 0102030405060708090A0B0C0D0E
+
+[account]
+user     = usuario
+password = secreto
+group    = 1
+ident    = 0B02:000000
+
+[reader]
+label    = local
+protocol = constcw
+device   = constcw.list

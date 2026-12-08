@@ -1,0 +1,17 @@
+[package]
+name = "ncam-core"
+description = "NCam -> Rust: CLI gateway speaking the Newcamd protocol"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "ncamd"
+path = "src/main.rs"
+
+[dependencies]
+ncam-des = { workspace = true }
+ncam-protocol = { workspace = true }

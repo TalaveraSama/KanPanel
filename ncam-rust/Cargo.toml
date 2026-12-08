@@ -1,0 +1,26 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/ncam-des",
+    "crates/ncam-protocol",
+    "crates/ncam-core",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+license = "GPL-3.0-or-later"
+authors = ["NCam / KanPanel contributors"]
+repository = "https://github.com/TalaveraSama/KanPanel"
+
+[workspace.dependencies]
+ncam-des = { path = "crates/ncam-des" }
+ncam-protocol = { path = "crates/ncam-protocol" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = true

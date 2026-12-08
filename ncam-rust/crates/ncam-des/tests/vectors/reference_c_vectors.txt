@@ -1,0 +1,95 @@
+des k=0 mode=00 3f40da87ab089469
+des k=0 mode=01 0f084677eb9ef052
+des k=0 mode=02 8d8d34ce3829ee68
+des k=0 mode=03 bb810b9c4aeba093
+des k=0 mode=04 4dadaf2efc1c54ba
+des k=0 mode=07 85a2e2ba614607df
+des k=0 mode=0f 5e788dda6d919d4c
+des k=1 mode=00 d458ed1b7a24b8c7
+des k=1 mode=01 e89a891c0de1325c
+des k=1 mode=02 5a6dde68f0429abb
+des k=1 mode=03 400c228b6fc62a28
+des k=1 mode=04 31dcd81f2ba93c3a
+des k=1 mode=07 603b6f4f8e1bea12
+des k=1 mode=0f 3bf1985fb6e89c49
+des k=2 mode=00 4524d1868a04ed69
+des k=2 mode=01 ed99c3c253570372
+des k=2 mode=02 dcf6eb30efa42c60
+des k=2 mode=03 9e0d88886c174a09
+des k=2 mode=04 d214223e7e1c462a
+des k=2 mode=07 ff50e04b850c30ca
+des k=2 mode=0f e819c25d27f34d0a
+des k=3 mode=00 82f62bb4d0d8b610
+des k=3 mode=01 9199c73264f5ffb9
+des k=3 mode=02 3a64eaa547e998d8
+des k=3 mode=03 f8fe890f3db38c62
+des k=3 mode=04 771d2c79b10d51d8
+des k=3 mode=07 89b6decdfc3f5854
+des k=3 mode=0f bde9b1cbba78d073
+des k=4 mode=00 3aa4831ae1ad1077
+des k=4 mode=01 654fb9afd74144f6
+des k=4 mode=02 b90eea3ff00ddf5a
+des k=4 mode=03 3b10fc6ba8b6b6d6
+des k=4 mode=04 2023794776640eca
+des k=4 mode=07 aa30d019503b4b33
+des k=4 mode=0f 18e65c1f295990e9
+encfull k=0 len=3 n=18 f5ef89f971fcf6690d20a61300d86900903e
+encfull k=0 len=10 n=26 6161466e0bc9ae2fc56a8769f46c5009136d066c00f92f00721d
+encfull k=0 len=17 n=26 cdd3f92d0fcda022703871167803e9dd31e8cd4c00d30b00861a
+encfull k=0 len=24 n=34 39451731723c2b3169bed3b04e8cf69aa8e86f8954adabc8fe25455e00f61d006170
+encfull k=0 len=31 n=42 a6b7993f2c99d7d9ca4bdae182bebb5c7a673cf6958567c7f274dfcecdd615ac23f3b730006721008e72
+encfull k=0 len=38 n=50 122ac2ec30730871ee9ec1a877749d4e4326800ca0bddc75c50b2be8feb2f725e14c2c93f2a5ba36e3f82a0300d72400bc74
+encfull k=1 len=3 n=18 20bb59a9882081c08a91001c004738004664
+encfull k=1 len=10 n=26 8c2d0247f2c71ccb00a0bb4d4ee2c16c4163743a00af5500142f
+encfull k=1 len=17 n=26 f89fa529035d78b190ea89a6aa6a6b394da0f82a009f7800e022
+encfull k=1 len=24 n=34 6511f95d08d4958c758c309b5353510f9ccddd87967e14421462114b00502600cf3e
+encfull k=1 len=31 n=42 d1842832462ccd3b895d55e1a56d261ec5d421f656233fdaed7801ffca9cf6b4ea75841d00c02900fd40
+encfull k=1 len=38 n=50 3df65b03d52ef3f1323434a26ac630cbfa50b7462eba6184c616c62edd7da0c1602239224951356f7105f66f00302d002a43
+encfull k=2 len=3 n=18 4b878cd2f3e05cd0a0b3592400b50600fc09
+encfull k=2 len=10 n=26 b8f9f9d69a89ed9da7ba5aa5660231a15bc2e30800657b00b540
+encfull k=2 len=17 n=26 246cc2bd0aa1950b4ced06ae629898ddf3632409006c6500392b
+encfull k=2 len=24 n=34 90de1310ed22c24982fa529002482c5d3864c9c768b4b122e65ade3700aa2e003e0d
+encfull k=2 len=31 n=42 fc50adf79238610f8decba3821a703136b243e84cef896ad4e2f684259b2b6910596500a001a32006b0f
+encfull k=2 len=38 n=50 68c265605f889c26d93bea7e60a01d24ebe7119663b4decb6245ab6dc30c9afe00f9fbc7c26b156ad21dc25c008a35009911
+encfull k=3 len=3 n=18 77534f35f92dbce07e5eb32c00245500b22f
+encfull k=3 len=10 n=26 e3c645ca585905624b70cc33ef254f08288d5157001a21005752
+encfull k=3 len=17 n=26 4f38cc73cbb710d4c23df1ccb03ec406ecec4f67003852009333
+encfull k=3 len=24 n=34 bbaa5efc91b93aabd49495c6f864420bd99aff911a938d51f891aa2400033700ac5b
+encfull k=3 len=31 n=42 271c136ee939f6129daf9d5910f1886c9fd1f6c935d88f5849d69489b3d1f0a81d711c7700733a00da5d
+encfull k=3 len=38 n=50 938ec4f281f0fcedbec22700cc6001d370971b56b08d53c9ae6fa61bb7ba791dd1e8af557649692c97878e4900e33d000760
+encfull k=4 len=3 n=18 a220e308b831bfe1d7980c35009223006755
+encfull k=4 len=10 n=26 0e928e81d145b48c3fa26535121f0e8b9511c02500d04600f963
+encfull k=4 len=17 n=26 7a0488bec9253a45af11e1997c3e6e65d85a7a4500043f00ec3b
+encfull k=4 len=24 n=34 e67610f79a4c7b0b8ea1dbceec169536c74a7b39c82d417eed8f7611005d3f001b2a
+encfull k=4 len=31 n=42 52e822749313553c32adaef147e6e0f32972e217155765205deb6feb7b76a99d9524e86300cd4200482c
+encfull k=4 len=38 n=50 bf5b97301f136e549dcc369c2ef22e5677382fbfb19a4703afd1d6d731cbdbcaa64b432b51ad54b4992e5b36003d4600762e
+login_key k=0 pwlen=1 06192948081e1000102c70d04c281000
+login_key k=0 pwlen=5 35162a78c99ca600102c70d04c281000
+login_key k=1 pwlen=1 5833b65895860e00fd59d2bd479c2e00
+login_key k=1 pwlen=5 6b3cb5685404b800fd59d2bd479c2e00
+login_key k=2 pwlen=1 80cd31528d987000b223ddef52fb0900
+login_key k=2 pwlen=5 b3c232624c1ac600b223ddef52fb0900
+login_key k=3 pwlen=1 871a2f4e0b1f9c00912f76d64f299c00
+login_key k=3 pwlen=5 b4152c7eca9d2a00912f76d64f299c00
+login_key k=4 pwlen=1 5d776473d735ae00e698a84a094ec300
+login_key k=4 pwlen=5 6e78674316b71800e698a84a094ec300
+md5 password $1$abcdefgh$ $1$abcdefgh$G//4keteveJp0qb8z2DxG/
+md5 password $1$12345678 $1$12345678$o2n/JiO/h5VviOInWJ4OQ/
+md5 password $1$xyz $1$xyz$cEUv8aN9ehjhMXG/kSFnM1
+md5 password abc $1$abc$BXBqpb9BZcZhXLgbee.0s/
+md5 1234 $1$abcdefgh$ $1$abcdefgh$eaPgyn2A41yAxm5/hbIw5/
+md5 1234 $1$12345678 $1$12345678$g4kuC1.5wVcZ0Y5XnhARm1
+md5 1234 $1$xyz $1$xyz$mfqtJRVTW/o3zsCQ9HP8a1
+md5 1234 abc $1$abc$5bFcx/QfAOJAy7G8fC9AW1
+md5 secretpass $1$abcdefgh$ $1$abcdefgh$iBJtGKtKSODGPn.cNp1GU1
+md5 secretpass $1$12345678 $1$12345678$TMu2bWoG5Kp/y2doMik9q/
+md5 secretpass $1$xyz $1$xyz$xyjH6e.jJByFV8UinMvyY1
+md5 secretpass abc $1$abc$cwRxWsMsMcVCykaWPOzY2/
+md5  $1$abcdefgh$ $1$abcdefgh$M55TzYaaccxVGbptZWaxX/
+md5  $1$12345678 $1$12345678$xek.CpjQUVgdf/P2N9KQf/
+md5  $1$xyz $1$xyz$kjXWClpYD0.j9bPLUk/Ii.
+md5  abc $1$abc$Or2rbeUYTvt12aiVzMuS/.
+md5 user1234 $1$abcdefgh$ $1$abcdefgh$b7JcyZkqWwZkDllrUGTcs1
+md5 user1234 $1$12345678 $1$12345678$3RNyytP/o92rEXzS522RV/
+md5 user1234 $1$xyz $1$xyz$qwIwfCDpiLrAzAUVaq7KW0
+md5 user1234 abc $1$abc$8UfDBJ60gTd1F0joYO/Q8/

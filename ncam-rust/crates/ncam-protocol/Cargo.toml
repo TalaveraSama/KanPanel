@@ -1,0 +1,20 @@
+[package]
+name = "ncam-protocol"
+description = "Newcamd protocol engine (client and server side) ported from NCam's module-newcamd.c"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[lib]
+name = "ncam_protocol"
+path = "src/lib.rs"
+
+[dependencies]
+ncam-des = { workspace = true }
+
+[features]
+default = []
+EOF

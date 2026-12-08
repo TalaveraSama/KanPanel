@@ -1,0 +1,17 @@
+[package]
+name = "ncam-des"
+description = "Bit-compatible port of NCam's Newcamd DES engine (module-newcamd-des.c)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[lib]
+name = "ncam_des"
+path = "src/lib.rs"
+
+[features]
+default = []
+EOF
