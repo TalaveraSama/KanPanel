@@ -7,7 +7,7 @@ en el cable**, sin dependencias externas.
 
 ```
 ncam-rust/
-├── Cargo.toml                     workspace (edition 2021, rust 1.70, sin deps)
+├── Cargo.toml                     workspace (edition 2021, rust 1.65, sin deps)
 ├── crates/ncam-des/               DES Newcamd, EuroDes, MD5-crypt
 ├── crates/ncam-protocol/          tramado Newcamd 5.24/5.25, cliente y servidor
 ├── crates/ncam-core/              binario `ncamd`: servidor + config + constcw

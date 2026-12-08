@@ -173,13 +173,17 @@ impl Config {
                 continue;
             }
 
-            let (key, value) = match line.find('=') {
-                Some(pos) => (trim(&line[..pos]).to_ascii_lowercase(), trim(&line[pos + 1..])),
-                // NCam also allows `key value` for a few options; treat a bare
-                // word as a boolean-ish flag rather than failing the whole file.
-                None => (line.to_ascii_lowercase(), String::new().as_str()),
+            // NCam also allows a bare `key` line for boolean options; treat it
+            // as an empty value rather than failing the whole file.  Both
+            // branches produce an owned `String`, so the borrow lives long
+            // enough (a `&str` from `String::new()` would be a temporary).
+            let (key, value): (String, String) = match line.find('=') {
+                Some(pos) => (
+                    trim(&line[..pos]).to_ascii_lowercase(),
+                    trim(&line[pos + 1..]).to_string(),
+                ),
+                None => (line.to_ascii_lowercase(), String::new()),
             };
-            let value = value.to_string();
 
             match section.as_str() {
                 "" => match key.as_str() {

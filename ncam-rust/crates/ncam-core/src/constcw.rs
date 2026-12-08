@@ -79,23 +79,27 @@ pub fn parse_line(line: &str) -> Option<ConstCwEntry> {
     }
 
     // 6 fields -> CAID:PROVID:SID:PMTPID:ECMPID:VPID:CWs
-    // 5 fields -> CAID:PROVID:SID:PMTPID:ECMPID::CWs   (vpid = 0)
-    let (caid, provid, sid, pmtpid, ecmpid, vpid) = match fields.len() {
-        6 => (
+    // 6 fields with an empty last one -> `...:ECMPID::CWs` (VPID absent, 0)
+    // 5 fields -> `...:ECMPID:CWs` (also VPID 0)
+    //
+    // NCam distinguishes these with two `sscanf` layouts (`%4x:%6x:%4x:%4x:
+    // %4x::%2x...` and `%4x:%6x:%4x:%4x:%4x:%4x:%2x...`); an empty field is
+    // how the first one represents a missing VPID, so it must map to 0 rather
+    // than fail the hex parse.
+    let vpid_field = fields.get(5).copied().unwrap_or("").trim();
+    let vpid = if vpid_field.is_empty() {
+        0
+    } else {
+        parse_hex::<u32>(vpid_field)?
+    };
+
+    let (caid, provid, sid, pmtpid, ecmpid) = match fields.len() {
+        5 | 6 => (
             parse_hex::<u16>(fields[0])?,
             parse_hex::<u32>(fields[1])?,
             parse_hex::<u16>(fields[2])?,
             parse_hex::<u16>(fields[3])?,
             parse_hex::<u16>(fields[4])?,
-            parse_hex::<u32>(fields[5])?,
-        ),
-        5 => (
-            parse_hex::<u16>(fields[0])?,
-            parse_hex::<u32>(fields[1])?,
-            parse_hex::<u16>(fields[2])?,
-            parse_hex::<u16>(fields[3])?,
-            parse_hex::<u16>(fields[4])?,
-            0,
         ),
         _ => return None,
     };

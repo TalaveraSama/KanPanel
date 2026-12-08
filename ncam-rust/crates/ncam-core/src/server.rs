@@ -9,7 +9,7 @@
 //!
 //! Only `std` is used, so the daemon stays dependency free.
 
-use std::io::{Read, Write};
+use std::io::Write;
 use std::net::{TcpListener, TcpStream};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
@@ -169,8 +169,8 @@ fn serve_loop(
         let cmd = frame[2];
         match cmd {
             CMD_CARD_DATA_REQ => {
-                let payload = card_data_payload(account);
-                session.send(stream, &mut payload.clone(), CommType::Server, 0, None)?;
+                let mut payload = card_data_payload(account);
+                session.send(stream, &mut payload, CommType::Server, 0, None)?;
             }
             CMD_KEEPALIVE => {
                 session.send_cmd(stream, Msg::Keepalive, CommType::Server)?;
@@ -214,8 +214,10 @@ fn card_data_payload(account: &Account) -> Vec<u8> {
     payload.push(caid as u8);
     payload.push(0);
     payload.push(0);
-    // 6 byte hexserial (the Rust port has no physical card, use a stable id)
-    payload.extend_from_slice(&[0x00, 0x00, 0x00, 0x00, 0x00, 0x01]);
+    // 6 byte hexserial.  `module-newcamd.c` sends six zero bytes when there is
+    // no physical card behind the filter (`memset(&mbuf[8], 0, 6)`), which is
+    // exactly the Rust daemon's case.
+    payload.extend_from_slice(&[0x00u8; 6][..]);
     payload.push(account.ident.len().min(255) as u8);
     for (caid, provid) in &account.ident {
         let _ = caid;
@@ -332,6 +334,7 @@ pub fn card_data_for_test(account: &Account) -> (CardData, Vec<u8>) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::io::Read;
 
     #[test]
     fn card_data_layout_matches_ncam() {
@@ -395,8 +398,12 @@ mod tests {
         let card_key = [
             0x01u8, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x0E,
         ];
+        // A socket is a single object for both directions but `client_login()`
+        // wants two independent `&mut`s: duplicate the handle (same TCP
+        // connection, as the C code uses one fd for read and write).
+        let mut reader = sock.try_clone().expect("dup socket handle");
         let (_key, payload) = ncam_protocol::client_login(
-            &mut sock,
+            &mut reader,
             &mut sock,
             &seed,
             "usuario",

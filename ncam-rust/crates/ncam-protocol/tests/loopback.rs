@@ -27,6 +27,33 @@ struct Endpoint<'a> {
     outgoing: &'a mut Vec<u8>,
 }
 
+/// Half of an [`Endpoint`]: owns one direction so `client_login()` can take
+/// two independent `&mut` borrows (the C code passes one fd for both).
+struct Sink<'a>(&'a mut Vec<u8>);
+struct Source<'a>(&'a mut Vec<u8>);
+
+impl Read for Source<'_> {
+    fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
+        if self.0.is_empty() {
+            return Ok(0);
+        }
+        let n = buf.len().min(self.0.len());
+        buf[..n].copy_from_slice(&self.0[..n]);
+        self.0.drain(..n);
+        Ok(n)
+    }
+}
+
+impl Write for Sink<'_> {
+    fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {
+        self.0.extend_from_slice(buf);
+        Ok(buf.len())
+    }
+    fn flush(&mut self) -> std::io::Result<()> {
+        Ok(())
+    }
+}
+
 impl Read for Endpoint<'_> {
     fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
         if self.incoming.is_empty() {
@@ -111,13 +138,13 @@ fn run_handshake(proto: NcdProto) -> (CardData, [u8; 16]) {
     // --- client side -----------------------------------------------------
     let mut client_out = std::mem::take(&mut pipe.to_server);
     let mut client_in = std::mem::take(&mut pipe.to_client);
-    let mut ep = Endpoint {
-        incoming: &mut client_in,
-        outgoing: &mut client_out,
-    };
+    // Two halves of the same connection: `read` pulls from the server and
+    // `write` pushes to it.  (Passing `&mut ep` twice would not borrow-check.)
+    let mut source = Source(&mut client_in);
+    let mut sink = Sink(&mut client_out);
     let (key, payload) = client_login(
-        &mut ep,
-        &mut ep,
+        &mut source,
+        &mut sink,
         &seed,
         "usuario",
         "secreto",
@@ -170,9 +197,19 @@ fn wrong_password_is_rejected() {
 
     let mut client_out = std::mem::take(&mut pipe.to_server);
     let mut client_in = std::mem::take(&mut pipe.to_client);
-    let mut ep = Endpoint {
-        incoming: &mut client_in,
-        outgoing: &mut client_out,
-    };
-    assert!(client_login(&mut ep, &mut ep, &seed, "usuario", "mala", &CARD_KEY, 0x8181, NcdProto::Ncd525).is_err());
+    let mut source = Source(&mut client_in);
+    let mut sink = Sink(&mut client_out);
+    assert!(
+        client_login(
+            &mut source,
+            &mut sink,
+            &seed,
+            "usuario",
+            "mala",
+            &CARD_KEY,
+            0x8181,
+            NcdProto::Ncd525
+        )
+        .is_err()
+    );
 }

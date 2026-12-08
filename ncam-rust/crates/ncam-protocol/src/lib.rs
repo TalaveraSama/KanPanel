@@ -296,12 +296,15 @@ impl Session {
     ///
     /// Returns a slice of `out` holding the payload (starting at the command
     /// byte), matching `buffer[2..]` of the C implementation.
-    pub fn recv<R: Read>(
+    /// The returned slice borrows `out`, **not** `self`: the explicit
+    /// `'a` on both is what lets callers keep using the session afterwards
+    /// (`self.recv_cmd()` right after `self.recv()` would otherwise conflict).
+    pub fn recv<'a, R: Read>(
         &mut self,
         r: &mut R,
-        out: &mut [u8],
+        out: &'a mut [u8],
         comm: CommType,
-    ) -> Result<&[u8]> {
+    ) -> Result<&'a [u8]> {
         let mut netbuf = [0u8; CWS_NETMSGSIZE];
 
         read_exact_or_closed(r, &mut netbuf[..2])?;

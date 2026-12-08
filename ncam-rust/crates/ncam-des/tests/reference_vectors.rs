@@ -166,7 +166,8 @@ fn md5_crypt_matches_reference() {
 fn decrypt_rejects_corrupted_frame() {
     let key = [0x11u8; 16];
     let mut buf = [0u8; 128];
-    buf[..10].copy_from_slice(b"\xe0\x00hello wor");
+    let payload = b"\xe0\x00hello wor"; // 11 bytes
+    buf[..payload.len()].copy_from_slice(payload);
     let len = encrypt(&mut buf, 10, Some(&key), 7).unwrap();
     buf[5] ^= 0x40;
     assert!(decrypt(&mut buf, len, Some(&key)).is_none());
@@ -192,7 +193,7 @@ fn round_trip_with_real_session_key() {
     rng.fill(&mut buf);
     let plain = buf;
 
-    let n = encrypt(&mut buf, 37, Some(&key), rng.state).unwrap();
+    let n = encrypt(&mut buf, 37, Some(&key), rng.0).unwrap();
     assert_eq!(n, 50);
     assert_eq!(
         hex(&buf[..n]),

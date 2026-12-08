@@ -419,14 +419,22 @@ fn getmask(out_data: &[u8; 8], mask: &[u8; 8], i: u8, j: u8) -> u8 {
 }
 
 fn v2mask(cw: &mut [u8; 8], mask: &[u8; 8]) {
+    // `getmask()` needs the array read-only while `cw[i]` is written.  Taking
+    // a snapshot per iteration keeps `cw` borrowed only once at a time; the
+    // result is identical because `getmask()` reads `cw` before the write
+    // happens in C too (same statement, sequenced left to right).
     for i in (0..8).rev() {
         for j in (4..8).rev() {
-            cw[i] ^= getmask(cw, mask, i, j);
+            let snapshot = *cw;
+            let m = getmask(&snapshot, mask, i as u8, j as u8);
+            cw[i] ^= m;
         }
     }
     for i in 0..8 {
         for j in 0..4 {
-            cw[i] ^= getmask(cw, mask, i, j);
+            let snapshot = *cw;
+            let m = getmask(&snapshot, mask, i as u8, j as u8);
+            cw[i] ^= m;
         }
     }
 }
